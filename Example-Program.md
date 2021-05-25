@@ -1,5 +1,5 @@
 # Example Program
-```
+```C
 // a single header file is required
 #include <ev.h>
 
