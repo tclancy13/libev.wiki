@@ -3,7 +3,7 @@ These functions can be called anytime, even before initialising the library in a
 <dl>
 <dt>ev_tstamp ev_time()</dt>
 <dd>Returns the current time as libev would use it. Please note that the ev_now function is usually faster and also often returns the timestamp you actually want to know. Also interesting is the combination of <code>ev_now_update</code> and <code>ev_now</code>.</dd>
-<dt><code>ev_sleep(ev_tstamp interval)</code></dt>
+<dt><code class="highlight highlight-source-c">ev_sleep(ev_tstamp interval)</code></dt>
 <dd>Sleep for the given interval: The current thread will be blocked until either it is interrupted or the given time interval has passed (approximately - it might return a bit earlier even if not interrupted). Returns immediately if `interval <= 0`.</dd>
 </dl>
 
