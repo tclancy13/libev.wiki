@@ -1,5 +1,5 @@
-# Example Program
-```C
+[source,c]
+-----
 // a single header file is required
 #include <ev.h>
 
@@ -55,4 +55,4 @@ main (void)
   // break was called, so exit
   return 0;
 }
-```
+-----
