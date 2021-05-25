@@ -1,29 +1,55 @@
 These functions can be called anytime, even before initialising the library in any way.
 
+```c
+ev_tstamp ev_time();
+```
 <dl>
-<dt>ev_tstamp ev_time()</dt>
-<dd>Returns the current time as libev would use it. Please note that the ev_now function is usually faster and also often returns the timestamp you actually want to know. Also interesting is the combination of <code>ev_now_update</code> and <code>ev_now</code>.</dd>
-<dt><code class="highlight highlight-source-c">ev_sleep(ev_tstamp interval)</code></dt>
-<dd>Sleep for the given interval: The current thread will be blocked until either it is interrupted or the given time interval has passed (approximately - it might return a bit earlier even if not interrupted). Returns immediately if `interval <= 0`.</dd>
+<dd><p>Returns the current time as libev would use it. Please note that the ev_now function is usually faster and also often returns the timestamp you actually want to know. Also interesting is the combination of <code>ev_now_update</code> and <code>ev_now</code>.</p>
+</dd>
+<dl>
+
+```c
+void ev_sleep(ev_tstamp interval);
+```
+<dl>
+<dd><p>Sleep for the given interval: The current thread will be blocked until either it is interrupted or the given time interval has passed (approximately - it might return a bit earlier even if not interrupted). Returns immediately if <code>interval <= 0</code>.</p>
+<p>Basically this is a sub-second-resolution <code>sleep()</code>.</p>
+<p>The range of the <code>interval</code> is limited - libev only guarantees to work with sleep times of up to one day (<code>interval <= 86400</code>).</p>
+</dd>
+<dl>
+
+```c
+int ev_version_major();
+int ev_version_minor();
+```
+<dl>
+<dd><p>You can find out the major and minor ABI version numbers of the library you linked against by calling the functions ev_version_major and ev_version_minor. If you want, you can compare against the global symbols <code>EV_VERSION_MAJOR</code> and <code>EV_VERSION_MINOR</code>, which specify the version of the library your program was compiled against.</p>
+
+<p>These version numbers refer to the ABI version of the library, not the release version.</p>
+
+<p>Usually, it's a good idea to terminate if the major versions mismatch, as this indicates an incompatible change. Minor versions are usually compatible to older versions, so a larger minor version alone is usually not a problem.</p>
+</dd>
 </dl>
 
-... Basically this is a sub-second-resolution `sleep ()`.
+```c
+        assert(("libev version mismatch", ev_version_major() == EV_VERSION_MAJOR && ev_version_minor() >= EV_VERSION_MINOR));
+```
 
-... The range of the `interval` is limited - libev only guarantees to work with sleep times of up to one day (`interval <= 86400`).
+<dt><code></code></dt>
+<dt><code></code></dt>
+<dd><p>You can find out the major and minor ABI version numbers of the library you linked against by calling the functions ev_version_major and ev_version_minor. If you want, you can compare against the global symbols <code>EV_VERSION_MAJOR</code> and <code>EV_VERSION_MINOR</code>, which specify the version of the library your program was compiled against.</p>
 
-int ev_version_major ()
-int ev_version_minor ()
-You can find out the major and minor ABI version numbers of the library you linked against by calling the functions ev_version_major and ev_version_minor. If you want, you can compare against the global symbols EV_VERSION_MAJOR and EV_VERSION_MINOR, which specify the version of the library your program was compiled against.
+<p>These version numbers refer to the ABI version of the library, not the release version.</p>
 
-These version numbers refer to the ABI version of the library, not the release version.
+<p>Usually, it's a good idea to terminate if the major versions mismatch, as this indicates an incompatible change. Minor versions are usually compatible to older versions, so a larger minor version alone is usually not a problem.</p>
 
-Usually, it's a good idea to terminate if the major versions mismatch, as this indicates an incompatible change. Minor versions are usually compatible to older versions, so a larger minor version alone is usually not a problem.
 
 Example: Make sure we haven't accidentally been linked against the wrong version (note, however, that this will not detect other ABI mismatches, such as LFS or reentrancy).
 
-assert (("libev version mismatch",
-         ev_version_major () == EV_VERSION_MAJOR
-         && ev_version_minor () >= EV_VERSION_MINOR));
+<div class="highlight highlight-source-c"><pre>
+    </pre
+</div>
+</dd>
 unsigned int ev_supported_backends ()
 Return the set of all backends (i.e. their corresponding EV_BACKEND_* value) compiled into this binary of libev (independent of their availability on the system you are running on). See ev_default_loop for a description of the set values.
 
@@ -99,3 +125,5 @@ ev_feed_signal (int signum)
 This function can be used to "simulate" a signal receive. It is completely safe to call this function at any time, from any context, including signal handlers or random threads.
 
 Its main use is to customise signal handling in your process, especially in the presence of threads. For example, you could block signals by default in all threads (and specifying EVFLAG_NOSIGMASK when creating any loops), and in one thread, use sigwait or any other mechanism to wait for signals, then "deliver" them to libev by calling ev_feed_signal.
+
+</dl>
